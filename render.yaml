@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: parallel-line
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev || true
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: MODE
+        value: gather
+      - key: TIME_FACTOR
+        value: "10"
+      - key: HASH_SALT
+        generateValue: true
+      - key: PUBLIC_URL
+        sync: false
+      - key: DATA_FILE
+        value: data/callers.json
